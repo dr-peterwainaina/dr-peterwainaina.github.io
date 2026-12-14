@@ -5,59 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Peter Wainaina | Software Engineer and Lecturer</title>
 <meta name="description" content="Portfolio of Dr. Peter Wainaina: cloud-native security, AI agent guardrails and software engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0b4fb3;--ink:#17202e;--soft:#5a6577;--bg:#f5f7fb;--card:#fff}
+:root{--bg:#fbf6f1;--panel:#f4ebe3;--card:#fff;--ink:#251018;--soft:#6d555d;--accent:#8a1c46;--on:#fff;--gold:#b7791f;--line:#e6d6cc}
+[data-theme=dark]{--bg:#170b10;--panel:#1f0f16;--card:#27141d;--ink:#f8ecef;--soft:#c3a9b2;--accent:#f2b84b;--on:#24100a;--gold:#ff8fa3;--line:#3f2430}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:var(--blue);color:#fff;padding:48px 16px;text-align:center}
-header img{width:180px;height:180px;border-radius:50%;border:4px solid #fff}
-h1{margin:16px 0 4px;font-size:2rem}
-nav a{color:#fff;margin:0 10px;font-weight:600}
-main{max-width:960px;margin:auto;padding:16px}
-h2{color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:4px;margin-top:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{background:var(--card);border-radius:10px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0002}
-.card:hover,.card:focus{outline:2px solid var(--blue)}
-.card h3{margin:0;color:var(--blue);font-size:1.05rem}
-.card ul{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
-.card li{font-size:.8rem;background:var(--bg);border-radius:4px;padding:2px 8px}
-.list{list-style:none;padding:0}
-.list li{margin-bottom:12px}
-.list span{display:block;color:var(--soft)}
-footer{text-align:center;color:var(--soft);padding:32px 16px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.lead,.stats b{font-family:Fraunces,Georgia,serif;line-height:1.25}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:28px 36px}
+.photo{width:160px;height:194px;object-fit:cover;border-radius:18px;border:3px solid var(--accent);box-shadow:10px 10px 0 var(--gold)}
+h1{font-size:1.7rem;margin:24px 0 4px}
+.role{color:var(--soft);margin:0;font-size:.93rem}
+nav ol{list-style:none;padding:0;margin:20px 0}
+nav a{display:flex;gap:14px;padding:4px 0;color:var(--soft);text-decoration:none;transition:.2s}
+nav a span,h2 span{font:700 .75rem ui-monospace,monospace;color:var(--gold)}
+nav a:hover,nav a.on{color:var(--accent);font-weight:600;transform:translateX(5px)}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;border:1.5px solid var(--accent);border-radius:9px;padding:8px 15px;text-decoration:none;font-weight:600;color:var(--accent);background:none;font-size:.9rem;cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--accent);color:var(--on)}
+main{padding:24px clamp(20px,5vw,72px);max-width:1040px}
+section{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+h2{font-size:1.9rem;display:flex;align-items:baseline;gap:14px;margin:0 0 20px}
+.lead{font-size:clamp(1.6rem,3.4vw,2.6rem);margin:0 0 16px}
+mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 40%,transparent) 62%);color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.stats div{flex:1 1 160px;background:var(--accent);color:var(--on);border-radius:14px;padding:18px}
+.stats b{display:block;font-size:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:18px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #3b0a1e26}
+.card h3{margin:0 0 8px;font-size:1.08rem}
+.card h3 a{text-decoration:none}
+.card p{margin:0;color:var(--soft);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:12px 0 0}
+.chips li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 11px;font-size:.8rem}
+h4{margin:18px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.steps li:before{content:counter(s);display:block;font:700 1.6rem Fraunces,Georgia,serif;color:var(--gold)}
+.steps span{display:block;color:var(--soft);font-size:.9rem}
+.row{display:grid;grid-template-columns:190px 1fr;gap:20px;margin-bottom:22px}
+.row h3{margin:0;font-size:1.12rem}
+.row ul{margin:6px 0;padding-left:18px;color:var(--soft)}
+.meta{margin:0;color:var(--gold);font-weight:600;font-size:.88rem}
+@media(max-width:860px){.layout{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:24px 20px}nav ol{display:flex;flex-wrap:wrap;gap:4px 18px}.row{display:block}}
 </style>
 </head>
 <body>
-<header>
-<img src="profile.jpg" alt="Dr. Peter Wainaina">
+<div class="layout">
+<aside>
+<img class="photo" src="profile.jpg" alt="Dr. Peter Wainaina">
 <h1>Dr. Peter Wainaina</h1>
-<p>Software Engineer · Lecturer · Cloud-Native Security</p>
-<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="https://github.com/dr-peterwainaina">GitHub</a><a href="https://www.linkedin.com/in/dr-peter-wainaina-568b57454/">LinkedIn</a></nav>
-</header>
-<main>
-<h2>About</h2>
-<p>I am a software engineer and lecturer in Nairobi with a PhD in Software Engineering. I work on secure cloud-native systems, automated vulnerability remediation and guardrails for LLM-based agents. I previously led engineering delivery at Safaricom and built backend services at UNEP, and I now teach at Kenyatta University.</p>
-<h2 id="projects">Projects</h2>
-<p>Demonstration projects created in 2026.</p>
-<div class="grid">
-<a class="card" href="https://github.com/dr-peterwainaina/agent-guardrails"><h3>Agent Guardrails</h3><p>Runtime policy checks that limit what LLM-based agents can do: tool allow-lists, budgets, human approval and audit logs.</p><ul><li>Python</li><li>AI agents</li><li>Governance</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/vuln-triage-patcher"><h3>Vulnerability Triage and Patcher</h3><p>Rule-based scanner for risky Python patterns, with an automatic fix and verification for unsafe YAML loading.</p><ul><li>Python</li><li>Security</li><li>Static analysis</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/secure-fastapi-service"><h3>Secure FastAPI Service</h3><p>A small REST API showing token authentication, ownership checks and strict input validation.</p><ul><li>Python</li><li>FastAPI</li><li>API security</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/payment-integration-sandbox"><h3>Payment Integration Sandbox</h3><p>Mock payment flow in TypeScript with idempotent charges and signed webhook verification.</p><ul><li>TypeScript</li><li>Node.js</li><li>Payments</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/emergency-dispatch-services"><h3>Emergency Dispatch Services</h3><p>Two cooperating HTTP services that assign the nearest free responder to an incident.</p><ul><li>Python</li><li>Microservices</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/k8s-secure-config"><h3>Kubernetes Secure Configuration</h3><p>A hardened Kubernetes deployment with a default-deny network policy and an automated policy check.</p><ul><li>Kubernetes</li><li>Security</li><li>YAML</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/cicd-iac-templates"><h3>CI/CD and IaC Templates</h3><p>A reusable GitHub Actions workflow and a locked-down AWS CloudFormation S3 bucket.</p><ul><li>AWS</li><li>CloudFormation</li><li>GitHub Actions</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/postgres-tuning-lab"><h3>PostgreSQL Tuning Lab</h3><p>Compare a query plan before and after adding a composite index on 200,000 rows.</p><ul><li>PostgreSQL</li><li>SQL</li><li>Performance</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/observability-demo"><h3>Observability Demo</h3><p>Structured logging, counters and nested trace spans using only the Python standard library.</p><ul><li>Python</li><li>Observability</li><li>Tracing</li></ul></a>
-<a class="card" href="https://github.com/dr-peterwainaina/secure-coding-exercises"><h3>Secure Coding Exercises</h3><p>Teaching exercises on SQL injection and path traversal, with solutions, tests and a marking rubric.</p><ul><li>Python</li><li>Teaching</li><li>AppSec</li></ul></a>
+<p class="role">PhD Software Engineer and Lecturer: Cloud-Native Security, Secure Software and AI Agent Guardrails</p>
+<nav aria-label="Sections"><ol><li><a href="#about"><span>01</span>About</a></li><li><a href="#research"><span>02</span>Research focus</a></li><li><a href="#tasks"><span>03</span>Task design</a></li><li><a href="#projects"><span>04</span>Projects</a></li><li><a href="#experience"><span>05</span>Experience</a></li><li><a href="#skills"><span>06</span>Skills</a></li><li><a href="#credentials"><span>07</span>Credentials</a></li><li><a href="#education"><span>08</span>Education</a></li><li><a href="#contact"><span>09</span>Contact</a></li></ol></nav>
+<p class="buttons"><a class="btn solid" href="https://www.linkedin.com/in/dr-peter-wainaina-568b57454/">LinkedIn</a><a class="btn" href="https://github.com/dr-peterwainaina">GitHub</a><a class="btn" href="Peter_Wainaina_Resume.pdf">CV</a></p>
+<button class="btn" id="theme" type="button">Dark mode</button>
+</aside>
+<main><section id="about"><h2><span>01</span>About</h2><p class="lead">I build and teach <mark>secure cloud-native software</mark>.</p><p>I am a software engineer and lecturer in Nairobi with a PhD in Software Engineering. I have led delivery of payment, donor and emergency-response systems at Safaricom, built backend services at UNEP, and now teach at Kenyatta University.</p><div class="stats"><div><b>10+</b><span>years in industry and academia</span></div><div><b>10</b><span>professional certifications</span></div><div><b>10</b><span>demonstration projects</span></div></div></section><section id="research"><h2><span>02</span>Research focus</h2><div class="grid"><article class="card"><h3>AI agent guardrails</h3><p>Bounded autonomy for LLM-based agents in production microservice environments, through runtime constraint enforcement.</p><ul class="chips"><li>2026</li><li>AI governance</li></ul></article><article class="card"><h3>Vulnerability detection and patching</h3><p>Doctoral work on automated detection, patch synthesis and regression verification in polyglot cloud-native systems.</p><ul class="chips"><li>PhD</li><li>2020 – 2023</li></ul></article><article class="card"><h3>Secure configuration</h3><p>Master’s work on secure configuration and vulnerability remediation in cloud-native microservice architectures.</p><ul class="chips"><li>MSc</li><li>2016 – 2018</li></ul></article></div></section><section id="tasks"><h2><span>03</span>Task design</h2><p>I write realistic engineering tasks with tests, reference solutions and scoring rubrics.</p><ol class="steps"><li><b>Scenario</b><span>A realistic engineering problem</span></li><li><b>Reference solution</b><span>A worked, correct answer</span></li><li><b>Tests</b><span>Checks for attacks and normal use</span></li><li><b>Rubric</b><span>Clear, consistent marking</span></li></ol></section><section id="projects"><h2><span>04</span>Projects</h2><p>Demonstration projects created in 2026.</p><div class="grid"><article class="card"><h3><a href="https://github.com/dr-peterwainaina/agent-guardrails">Agent Guardrails</a></h3><p>Runtime policy checks that limit what LLM-based agents can do: tool allow-lists, budgets, human approval and audit logs.</p><ul class="chips"><li>Python</li><li>AI agents</li><li>Governance</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/vuln-triage-patcher">Vulnerability Triage and Patcher</a></h3><p>Rule-based scanner for risky Python patterns, with an automatic fix and verification for unsafe YAML loading.</p><ul class="chips"><li>Python</li><li>Security</li><li>Static analysis</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/secure-fastapi-service">Secure FastAPI Service</a></h3><p>A small REST API showing token authentication, ownership checks and strict input validation.</p><ul class="chips"><li>Python</li><li>FastAPI</li><li>API security</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/payment-integration-sandbox">Payment Integration Sandbox</a></h3><p>Mock payment flow in TypeScript with idempotent charges and signed webhook verification.</p><ul class="chips"><li>TypeScript</li><li>Node.js</li><li>Payments</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/emergency-dispatch-services">Emergency Dispatch Services</a></h3><p>Two cooperating HTTP services that assign the nearest free responder to an incident.</p><ul class="chips"><li>Python</li><li>Microservices</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/k8s-secure-config">Kubernetes Secure Configuration</a></h3><p>A hardened Kubernetes deployment with a default-deny network policy and an automated policy check.</p><ul class="chips"><li>Kubernetes</li><li>Security</li><li>YAML</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/cicd-iac-templates">CI/CD and IaC Templates</a></h3><p>A reusable GitHub Actions workflow and a locked-down AWS CloudFormation S3 bucket.</p><ul class="chips"><li>AWS</li><li>CloudFormation</li><li>GitHub Actions</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/postgres-tuning-lab">PostgreSQL Tuning Lab</a></h3><p>Compare a query plan before and after adding a composite index on 200,000 rows.</p><ul class="chips"><li>PostgreSQL</li><li>SQL</li><li>Performance</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/observability-demo">Observability Demo</a></h3><p>Structured logging, counters and nested trace spans using only the Python standard library.</p><ul class="chips"><li>Python</li><li>Observability</li><li>Tracing</li></ul></article><article class="card"><h3><a href="https://github.com/dr-peterwainaina/secure-coding-exercises">Secure Coding Exercises</a></h3><p>Teaching exercises on SQL injection and path traversal, with solutions, tests and a marking rubric.</p><ul class="chips"><li>Python</li><li>Teaching</li><li>AppSec</li></ul></article></div></section><section id="experience"><h2><span>05</span>Experience</h2><article class="row"><p class="meta">2023 – Present<br>Kenyatta University</p><div><h3>Lecturer, Software Engineering</h3><ul><li>Teach software architecture, algorithms, secure coding and testing</li><li>Design engineering tasks and scoring rubrics</li></ul></div></article><article class="row"><p class="meta">2019 – 2022<br>Safaricom</p><div><h3>Senior Software Engineer &amp; Technical Lead</h3><ul><li>Led payment, donor and emergency-response systems in TypeScript and Python</li><li>Architected highly available AWS microservices</li><li>Set the technical roadmap and mentored engineers</li></ul></div></article><article class="row"><p class="meta">2016 – 2018<br>UNEP</p><div><h3>Backend Software Engineer</h3><ul><li>Developed services in Python, Java and Go</li><li>Built CI/CD pipelines and infrastructure as code</li></ul></div></article><article class="row"><p class="meta">2015 – 2016<br>Kenya Commercial Bank</p><div><h3>Full-Stack Software Developer</h3><ul><li>Designed secure REST APIs and integrated payment services</li></ul></div></article><article class="row"><p class="meta">2015<br>Kenya Revenue Authority</p><div><h3>Software Engineering Intern</h3><ul><li>Supported internal web applications and databases</li></ul></div></article></section><section id="skills"><h2><span>06</span>Skills</h2><h4>Languages</h4><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>Go</li><li>C++</li><li>SQL</li></ul><h4>Frameworks</h4><ul class="chips"><li>React</li><li>Node.js</li><li>FastAPI</li><li>Django</li></ul><h4>Cloud and DevOps</h4><ul class="chips"><li>AWS</li><li>Kubernetes</li><li>CI/CD</li><li>Infrastructure as code</li></ul><h4>Security</h4><ul class="chips"><li>Secure SDLC</li><li>Vulnerability remediation</li><li>Incident response</li></ul><h4>Data and quality</h4><ul class="chips"><li>PostgreSQL</li><li>Testing</li><li>Code review</li><li>Distributed tracing</li></ul><h4>AI</h4><ul class="chips"><li>LLM-based agents</li><li>Agent governance</li></ul></section><section id="credentials"><h2><span>07</span>Credentials</h2><div class="grid small"><div class="card"><h3>AWS DevOps Engineer – Professional</h3><p>Amazon Web Services · 2025</p></div><div class="card"><h3>CSSLP</h3><p>ISC2 · 2025</p></div><div class="card"><h3>GWEB</h3><p>GIAC · 2025</p></div><div class="card"><h3>CKAD</h3><p>Linux Foundation · 2025</p></div><div class="card"><h3>AWS Solutions Architect – Associate</h3><p>Amazon Web Services · 2024</p></div><div class="card"><h3>AWS Developer – Associate</h3><p>Amazon Web Services · 2024</p></div><div class="card"><h3>PMI-ACP</h3><p>Project Management Institute · 2024</p></div><div class="card"><h3>KCNA</h3><p>Linux Foundation · 2024</p></div><div class="card"><h3>ISTQB Foundation Level</h3><p>ISTQB · 2023</p></div><div class="card"><h3>Certified ScrumMaster</h3><p>Scrum Alliance · 2023</p></div></div></section><section id="education"><h2><span>08</span>Education</h2><article class="row"><p class="meta">2020 – 2023<br>Mount Kenya University</p><div><h3>PhD, Software Engineering</h3><ul><li>Dissertation: A Formal Framework for Automated Vulnerability Detection, Patch Synthesis, and Regression Verification in Polyglot Cloud-Native Systems</li></ul></div></article><article class="row"><p class="meta">2016 – 2018<br>Mount Kenya University</p><div><h3>MSc, Software Engineering</h3><ul><li>Thesis: Secure Configuration and Vulnerability Remediation in Cloud-Native Microservice Architectures</li></ul></div></article><article class="row"><p class="meta">2011 – 2014<br>University of Nairobi</p><div><h3>BSc, Computer Science</h3><ul><li>Undergraduate degree</li></ul></div></article></section><section id="contact"><h2><span>09</span>Contact</h2><p class="lead">Let’s work together.</p><p>Reach me on LinkedIn or see my work on GitHub. Based in Nairobi, Kenya. I speak English and Kiswahili.</p><p class="buttons"><a class="btn solid" href="https://www.linkedin.com/in/dr-peter-wainaina-568b57454/">Message on LinkedIn</a><a class="btn" href="https://github.com/dr-peterwainaina">GitHub</a></p></section></main>
 </div>
-<h2 id="experience">Experience</h2>
-<ul class="list"><li><strong>Lecturer, Software Engineering</strong><span>Kenyatta University · 2023 – Present</span></li><li><strong>Senior Software Engineer &amp; Technical Lead</strong><span>Safaricom · 2019 – 2022</span></li><li><strong>Backend Software Engineer</strong><span>UNEP · 2016 – 2018</span></li><li><strong>Full-Stack Software Developer</strong><span>Kenya Commercial Bank · 2015 – 2016</span></li><li><strong>Software Engineering Intern</strong><span>Kenya Revenue Authority · 2015</span></li></ul>
-<h2>Education</h2>
-<ul class="list"><li><strong>PhD, Software Engineering</strong><span>Mount Kenya University · 2020 – 2023</span></li><li><strong>MSc, Software Engineering</strong><span>Mount Kenya University · 2016 – 2018</span></li><li><strong>BSc, Computer Science</strong><span>University of Nairobi · 2011 – 2014</span></li></ul>
-<h2>Certifications</h2>
-<ul><li>AWS Certified DevOps Engineer – Professional (2025)</li><li>ISC2 CSSLP (2025)</li><li>GIAC GWEB (2025)</li><li>Certified Kubernetes Application Developer (2025)</li><li>AWS Certified Solutions Architect – Associate (2024)</li><li>AWS Certified Developer – Associate (2024)</li><li>PMI-ACP (2024)</li><li>KCNA (2024)</li><li>ISTQB Foundation Level (2023)</li><li>Certified ScrumMaster (2023)</li></ul>
-</main>
-<footer>Nairobi, Kenya · English and Kiswahili</footer>
+<script>
+const root=document.documentElement,btn=document.getElementById('theme');
+function setTheme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'Light mode':'Dark mode';}
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+btn.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+const links=[...document.querySelectorAll('nav a')],secs=[...document.querySelectorAll('section')];
+function spy(){let i=0;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<innerHeight*0.35)i=n});
+if(innerHeight+scrollY>=document.body.scrollHeight-4)i=secs.length-1;
+links.forEach((a,n)=>a.classList.toggle('on',n===i));}
+addEventListener('scroll',spy,{passive:true});spy();
+</script>
 </body>
 </html>
